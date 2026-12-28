@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+/* Graphite · Sapphire, taken from the app's theme sheet.
+   Sapphire means the agent. Amber means "needs you". Actions are ink. */
+@theme {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-ground: #f7f7f8;
+  --color-surface: #ffffff;
+  --color-fill: #efeff1;
+  --color-line: #e4e4e7;
+  --color-line-strong: #c8c8ce;
+  --color-ink: #0a0a0b;
+  --color-ink-soft: #27272a;
+  --color-muted: #5b5b63;
+  --color-agent: #24509e;
+  --color-agent-deep: #1a3c78;
+  --color-agent-tint: #e1eaf8;
+  --color-agent-wash: #f0f5fc;
+  --color-agent-line: #b9ccec;
+  --color-agent-soft: #8facdd;
+  --color-agent-light: #6f96e0;
+  --color-amber: #ffb84d;
+
+  --font-sans: var(--font-geist), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --radius-control: 12px;
+  --radius-tile: 14px;
+  --radius-card: 16px;
+  --radius-stage: 28px;
+
+  --text-display: clamp(2.75rem, 1.35rem + 4.5vw, 5rem);
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.045em;
+  --text-title: clamp(2.125rem, 1.45rem + 2.5vw, 3.5rem);
+  --text-title--line-height: 1.06;
+  --text-title--letter-spacing: -0.038em;
+  --text-lead: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --text-lead--line-height: 1.6;
+
+  --shadow-lift: 0 1px 2px rgb(10 10 11 / 0.04), 0 18px 40px -18px rgb(10 10 11 / 0.18);
+  --shadow-device: 0 2px 4px rgb(10 10 11 / 0.05), 0 40px 80px -32px rgb(10 10 11 / 0.3);
+
+  --ease-settle: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --animate-arrive: arrive 0.6s var(--ease-settle) both;
+
+  @keyframes arrive {
+    from { opacity: 0; transform: translateY(12px); }
+  }
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  body {
+    background: var(--color-ground);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  button:not(:disabled), summary { cursor: pointer; }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  :focus-visible { outline: 2px solid var(--color-agent); outline-offset: 3px; }
+  .on-ink :focus-visible { outline-color: var(--color-agent-soft); }
+  .on-ink .on-light :focus-visible { outline-color: var(--color-agent); }
+  ::selection { background: var(--color-agent-tint); color: var(--color-ink); }
+  summary::-webkit-details-marker { display: none; }
+}
+
+@utility shell {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: 20px;
+  @media (width >= 48rem) { padding-inline: 40px; }
+}
+
+@utility tabular { font-variant-numeric: tabular-nums; }
+
+/* The character: eyes blink, hat tips now and then. */
+.char-lid {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  transform: scaleY(0);
+  animation: char-blink 4.2s infinite;
+}
+.char-tip .char-hat {
+  transform-box: fill-box;
+  transform-origin: 10% 100%;
+  animation: char-tip 5.2s ease-in-out infinite;
+}
+@keyframes char-blink { 0%, 92%, 100% { transform: scaleY(0); } 96% { transform: scaleY(1); } }
+@keyframes char-tip { 0%, 78%, 100% { transform: rotate(0); } 84%, 92% { transform: rotate(-8deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
