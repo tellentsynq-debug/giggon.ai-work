@@ -7,6 +7,7 @@ import Segmented from "@/components/ui/Segmented";
 import { Button } from "@/components/ui/Button";
 import { useRole } from "@/components/RoleProvider";
 import { validateSignup } from "@/lib/signup";
+import { Reveal, Words, Bleed } from "@/components/motion/Motion";
 import { focusOnMount } from "@/lib/focus";
 
 const ROLES = [
@@ -16,24 +17,23 @@ const ROLES = [
 
 export default function EarlyAccess() {
   return (
-    <section id="early-access" aria-labelledby="access-title" className="overflow-hidden border-t border-line">
+    <Bleed id="early-access" aria-labelledby="access-title" className="overflow-hidden bg-sun">
       <div className="shell grid gap-x-10 lg:grid-cols-12">
         <div className="flex flex-col justify-between gap-12 pt-20 lg:col-span-6 lg:pt-28">
           <div className="flex flex-col gap-6">
-            <h2 id="access-title" className="text-title font-bold">
-              Get an agent on your side.
-            </h2>
-            <p className="max-w-[27rem] text-lead text-muted">
-              Tell us where you are. We’ll email you once, when giggon.ai opens in your city.
+            <p className="kicker -mb-1">Early access</p>
+            <Words id="access-title" text="Get an agent on your side." className="text-title font-bold" />
+            <p className="max-w-[27rem] text-lead">
+              Tell us where you are. We’ll email you once, when Giggy opens in your city.
             </p>
           </div>
           <Character tip className="-mb-9 hidden h-[18rem] w-auto self-start lg:block" />
         </div>
-        <div className="pb-20 pt-10 lg:col-span-6 lg:py-28">
+        <Reveal y={80} className="pb-20 pt-10 lg:col-span-6 lg:py-28">
           <SignupForm />
-        </div>
+        </Reveal>
       </div>
-    </section>
+    </Bleed>
   );
 }
 
@@ -92,7 +92,7 @@ function SignupForm() {
           <Check aria-hidden="true" strokeWidth={2.4} className="size-6" />
         </span>
         <p className="text-3xl font-bold tracking-[-0.03em]">You’re on the list.</p>
-        <p className="text-lead text-muted">We’ll email you when giggon.ai opens in your city.</p>
+        <p className="text-lead text-muted">We’ll email you when Giggy opens in your city.</p>
       </div>
     );
   }

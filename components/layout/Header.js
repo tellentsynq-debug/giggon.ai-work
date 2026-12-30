@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import Wordmark from "@/components/brand/Wordmark";
@@ -46,9 +47,9 @@ export default function Header() {
       }`}
     >
       <div className="shell flex h-[72px] items-center justify-between gap-6">
-        <a href="#main" aria-label="giggon.ai, back to top" className="flex h-11 items-center text-2xl">
+        <Link href="/#main" aria-label="giggon.ai, back to top" className="flex h-11 items-center text-2xl">
           <Wordmark />
-        </a>
+        </Link>
 
         <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
           {NAV.map((item) => (

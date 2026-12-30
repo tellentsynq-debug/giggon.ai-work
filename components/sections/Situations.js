@@ -1,7 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
 import { ArrowRight } from "lucide-react";
+import { Reveal, SETTLE, Words } from "@/components/motion/Motion";
 import Segmented from "@/components/ui/Segmented";
 import AgentMark from "@/components/brand/AgentMark";
 import { AgentLabel, DoneItem, UserBubble } from "@/components/product/AgentParts";
@@ -12,6 +14,8 @@ const SIDES = [
   { value: "business", label: "If you’re hiring" },
 ];
 
+const STAGES = ["#c3d5f6", "#fbd9bd", "#ffe08a", "#efeff1"];
+
 export default function Situations() {
   const [side, setSide] = useState("worker");
   const [index, setIndex] = useState(0);
@@ -20,11 +24,10 @@ export default function Situations() {
 
   return (
     <section aria-labelledby="situations-title" className="shell py-20 lg:py-28">
-      <h2 id="situations-title" className="text-title font-bold">
-        <span className="block xl:inline">Plans change.</span> Just say what happened.
-      </h2>
+      <p className="kicker pb-5">When plans change</p>
+      <Words id="situations-title" text={"Plans change.\nJust say what happened."} className="text-title font-bold" />
       <div className="grid gap-10 pt-8 lg:grid-cols-2 lg:gap-20 lg:pt-14">
-        <div className="flex flex-col items-start gap-6">
+        <Reveal className="flex flex-col items-start gap-6">
           <Segmented
             label="Choose a side"
             options={SIDES}
@@ -44,8 +47,8 @@ export default function Situations() {
                   type="button"
                   aria-pressed={on}
                   onClick={() => setIndex(i)}
-                  className={`flex min-h-14 w-full items-center justify-between gap-4 border-b border-line py-3 text-left text-xl font-semibold tracking-[-0.025em] transition-colors lg:min-h-[4.5rem] lg:text-2xl ${
-                    on ? "text-ink" : "text-muted hover:text-ink"
+                  className={`display flex min-h-16 w-full items-center justify-between gap-4 border-b-2 py-3 text-left text-[2rem] leading-none transition-[color,padding,border-color] duration-500 ease-expo lg:min-h-[5.5rem] lg:text-[3rem] ${
+                    on ? "border-ink pl-4 text-ink" : "border-line text-muted hover:pl-4 hover:text-ink"
                   }`}
                 >
                   {item.label}
@@ -57,11 +60,16 @@ export default function Situations() {
               );
             })}
           </div>
-        </div>
+        </Reveal>
 
-        <div className="flex items-center rounded-stage bg-fill px-4 py-8 sm:p-10 lg:min-h-[28rem]">
+        <Reveal
+          delay={0.12}
+          className="flex items-center overflow-hidden rounded-stage px-4 py-8 transition-colors duration-700 sm:p-10 lg:min-h-[32rem]"
+          style={{ backgroundColor: STAGES[index] }}
+        >
           <div aria-live="polite" className="mx-auto w-full max-w-[26rem]">
-            <div key={`${side}-${index}`} className="flex flex-col gap-5">
+            <AnimatePresence mode="wait" initial={false}>
+            <motion.div key={`${side}-${index}`} exit={{ opacity: 0, y: -40, rotate: -2 }} transition={{ duration: 0.22, ease: SETTLE }} className="flex flex-col gap-5">
               <UserBubble dark className="max-w-[19rem] animate-arrive">
                 {current.said}
               </UserBubble>
@@ -82,9 +90,10 @@ export default function Situations() {
                   ))}
                 </ul>
               </div>
-            </div>
+            </motion.div>
+            </AnimatePresence>
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

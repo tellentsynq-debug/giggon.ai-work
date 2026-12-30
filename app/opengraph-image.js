@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "giggon.ai: work, handled by your agent";
+export const alt = "Giggy: clock in, get paid";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -17,16 +17,16 @@ export default function OpengraphImage() {
           alignItems: "center",
           justifyContent: "space-between",
           padding: "0 88px",
-          background: "#F7F7F8",
+          background: "#FFE08A",
           color: "#0A0A0B",
         }}
       >
         <div style={{ display: "flex", flexDirection: "column", gap: 28 }}>
-          <div style={{ display: "flex", flexDirection: "column", fontSize: 88, lineHeight: 1.05, letterSpacing: "-0.045em" }}>
-            <span>Work, handled</span>
-            <span>by your agent.</span>
+          <div style={{ display: "flex", flexDirection: "column", fontSize: 128, lineHeight: 1.05, letterSpacing: "-0.045em" }}>
+            <span>Clock in,</span>
+            <span>get paid.</span>
           </div>
-          <span style={{ fontSize: 34, color: "#5B5B63" }}>giggon.ai</span>
+          <span style={{ fontSize: 34, color: "#27272A" }}>Giggy. On-site work across Canada</span>
         </div>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img alt="" width={300} height={340} src={`data:image/svg+xml,${encodeURIComponent(character)}`} />

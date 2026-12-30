@@ -1,6 +1,7 @@
 node_modules
 .next
 .env*
+/data
 !.env.example
 next-env.d.ts
 *.log

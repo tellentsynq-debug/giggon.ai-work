@@ -21,8 +21,22 @@
   --color-agent-soft: #8facdd;
   --color-agent-light: #6f96e0;
   --color-amber: #ffb84d;
+  --color-amber-tint: #fff0d6;
+  /* The three films, and the punch card. */
+  --color-sky: #8fb0ee;
+  --color-safety: #f4a56e;
+  --color-sun: #f5c542;
+  --color-card: #ffe08a;
+
+  /* Deeper tones of the two agents' colours, dark enough for text on white. */
+  --color-pay-deep: #6b4e00;
+  --color-clock-deep: #9a3c0b;
+  --color-bone: #f1eee7;
+  --color-pay-tint: #fdf1c7;
+  --color-clock-tint: #fde6d6;
 
   --font-sans: var(--font-geist), system-ui, sans-serif;
+  --font-display: var(--font-archivo), "Arial Narrow", "Helvetica Neue", sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 
   --radius-control: 12px;
@@ -30,12 +44,16 @@
   --radius-card: 16px;
   --radius-stage: 28px;
 
-  --text-display: clamp(2.75rem, 1.35rem + 4.5vw, 5rem);
-  --text-display--line-height: 1.02;
-  --text-display--letter-spacing: -0.045em;
-  --text-title: clamp(2.125rem, 1.45rem + 2.5vw, 3.5rem);
-  --text-title--line-height: 1.06;
-  --text-title--letter-spacing: -0.038em;
+  /* Headlines are set in the condensed display face, so they run large. */
+  --text-hero: clamp(4.5rem, 1rem + 15vw, 17rem);
+  --text-hero--line-height: 0.84;
+  --text-hero--letter-spacing: -0.02em;
+  --text-display: clamp(3.5rem, 1.4rem + 8.4vw, 9.5rem);
+  --text-display--line-height: 0.86;
+  --text-display--letter-spacing: -0.02em;
+  --text-title: clamp(3rem, 1.5rem + 6vw, 7rem);
+  --text-title--line-height: 0.88;
+  --text-title--letter-spacing: -0.018em;
   --text-lead: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
   --text-lead--line-height: 1.6;
 
@@ -43,10 +61,20 @@
   --shadow-device: 0 2px 4px rgb(10 10 11 / 0.05), 0 40px 80px -32px rgb(10 10 11 / 0.3);
 
   --ease-settle: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-fill: fill 0.7s var(--ease-settle) both;
   --animate-arrive: arrive 0.6s var(--ease-settle) both;
+
+  --animate-stamp: stamp 0.55s cubic-bezier(0.2, 1.4, 0.4, 1) both;
 
   @keyframes arrive {
     from { opacity: 0; transform: translateY(12px); }
+  }
+  @keyframes fill { from { transform: translateX(-100%); } }
+  @keyframes stamp {
+    from { opacity: 0; transform: rotate(-14deg) scale(1.9); }
+    60% { opacity: 1; transform: rotate(-5deg) scale(0.94); }
+    to { transform: rotate(-6deg) scale(1); }
   }
 }
 
@@ -59,6 +87,15 @@
     -webkit-font-smoothing: antialiased;
   }
   button:not(:disabled), summary { cursor: pointer; }
+  /* Every dropdown gets the same arrow, whatever the browser draws by default. */
+  select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%230a0a0b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 8 5 5 5-5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.875rem center;
+    background-size: 1rem;
+    padding-right: 2.5rem !important;
+  }
   h1, h2, h3 { text-wrap: balance; }
   p { text-wrap: pretty; }
   :focus-visible { outline: 2px solid var(--color-agent); outline-offset: 3px; }
@@ -74,6 +111,54 @@
   margin-inline: auto;
   padding-inline: 20px;
   @media (width >= 48rem) { padding-inline: 40px; }
+}
+
+/* The display face: condensed, heavy, upper case. Used for every headline and for the agents' names. */
+@utility display {
+  font-family: var(--font-display);
+  font-stretch: 66%;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+}
+
+/* A line that draws in under a link. */
+@utility draw {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat;
+  transition: background-size 0.35s var(--ease-settle);
+  &:hover, &:focus-visible, &[aria-current="page"] { background-size: 100% 2px; }
+}
+
+/* Punch card: one clipped corner and a row of holes. */
+@utility punch-card {
+  background: var(--color-card);
+  clip-path: polygon(0 0, calc(100% - 30px) 0, 100% 30px, 100% 100%, 0 100%);
+}
+@utility punch-holes {
+  height: 10px;
+  background: radial-gradient(circle at 5px 5px, var(--hole, var(--color-ground)) 4.5px, transparent 5px) 0 0 / 20px 10px repeat-x;
+}
+
+/* Headline sizes always come in the display face, whatever weight a page asks for. */
+.text-hero, .text-display, .text-title {
+  font-family: var(--font-display);
+  font-stretch: 66%;
+  font-weight: 800;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+/* A label that sits above a headline: a number, a rule, a few words. */
+@utility kicker {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  &::before { content: ""; width: 2.5rem; height: 2px; background: currentColor; }
 }
 
 @utility tabular { font-variant-numeric: tabular-nums; }
@@ -93,7 +178,53 @@
 @keyframes char-blink { 0%, 92%, 100% { transform: scaleY(0); } 96% { transform: scaleY(1); } }
 @keyframes char-tip { 0%, 78%, 100% { transform: rotate(0); } 84%, 92% { transform: rotate(-8deg); } }
 
+/* Answers open smoothly where the browser can animate to a natural height. */
+.faq { interpolate-size: allow-keywords; }
+.faq::details-content { block-size: 0; overflow: clip; opacity: 0; transition: block-size 0.45s var(--ease-settle), opacity 0.3s, content-visibility 0.45s allow-discrete; }
+.faq[open]::details-content { block-size: auto; opacity: 1; }
+
+/* The buddy hops while a page loads. */
+.wave { animation: wave 1.3s ease-in-out infinite; }
+@keyframes wave { 0%, 45%, 100% { transform: none; } 20% { transform: translateY(-0.24em); } }
+
+/* Page changes: the old page steps back, the new one rises. The header stays put. */
+body > header { view-transition-name: site-header; }
+::view-transition { pointer-events: none; }
+::view-transition-old(.page) { animation: 0.16s ease-in both page-out; }
+::view-transition-new(.page) { animation: 0.45s 0.1s var(--ease-settle) both page-in; }
+::view-transition-group(.morph) { animation-duration: 0.45s; animation-timing-function: var(--ease-settle); }
+::view-transition-group(site-header) { animation: none; z-index: 100; }
+::view-transition-old(site-header) { display: none; }
+::view-transition-new(site-header) { animation: none; }
+@keyframes page-out { to { opacity: 0; transform: translateY(-10px); } }
+@keyframes page-in { from { opacity: 0; transform: translateY(26px); } }
+
+input[type="range"].dial {
+  appearance: none;
+  width: 100%;
+  height: 44px;
+  background: linear-gradient(var(--color-ink), var(--color-ink)) 0 50% / var(--fill, 50%) 6px no-repeat,
+    linear-gradient(var(--color-line), var(--color-line)) 0 50% / 100% 6px no-repeat;
+  cursor: grab;
+  &::-webkit-slider-thumb {
+    appearance: none;
+    width: 28px;
+    height: 28px;
+    border: 7px solid var(--color-ink);
+    border-radius: 50%;
+    background: var(--color-card);
+    transition: scale 0.2s var(--ease-settle);
+  }
+  &::-moz-range-thumb { width: 14px; height: 14px; border: 7px solid var(--color-ink); border-radius: 50%; background: var(--color-card); }
+  &:active { cursor: grabbing; }
+  &:active::-webkit-slider-thumb { scale: 1.2; }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: 0s !important; animation-delay: 0s !important; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
+  /* Everything that would have animated in is simply there. */
+  [data-reveal] { opacity: 1 !important; transform: none !important; clip-path: none !important; }
+  [data-ink] { opacity: 1 !important; }
 }

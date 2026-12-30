@@ -1,34 +1,33 @@
-import Header from "@/components/layout/Header";
-import Footer from "@/components/layout/Footer";
-import { RoleProvider } from "@/components/RoleProvider";
+import Page from "@/components/motion/Page";
 import Hero from "@/components/sections/Hero";
+import Manifesto from "@/components/sections/Manifesto";
+import ThreeFilms from "@/components/sections/ThreeFilms";
+import BothSides from "@/components/sections/BothSides";
 import ShiftStory from "@/components/sections/ShiftStory";
 import Workers from "@/components/sections/Workers";
 import Business from "@/components/sections/Business";
 import Situations from "@/components/sections/Situations";
 import Faq from "@/components/sections/Faq";
 import EarlyAccess from "@/components/sections/EarlyAccess";
+import { currentUser } from "@/lib/auth";
+import { countOpenJobs } from "@/lib/data";
 
-export default function Page() {
+export const metadata = { alternates: { canonical: "/" } };
+
+export default async function HomePage() {
+  const user = await currentUser();
   return (
-    <RoleProvider>
-      <a
-        href="#main"
-        className="sr-only z-50 rounded-control bg-ink px-4 py-3 text-sm font-semibold text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
-      >
-        Skip to content
-      </a>
-      <Header />
-      <main id="main">
-        <Hero />
-        <ShiftStory />
-        <Workers />
-        <Business />
-        <Situations />
-        <Faq />
-        <EarlyAccess />
-      </main>
-      <Footer />
-    </RoleProvider>
+    <Page>
+      <Hero openJobs={countOpenJobs()} user={user && { role: user.role }} />
+      <Manifesto />
+      <ThreeFilms />
+      <BothSides />
+      <ShiftStory />
+      <Workers />
+      <Business />
+      <Situations />
+      <Faq />
+      <EarlyAccess />
+    </Page>
   );
 }

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { AgentLabel, Avatar, FillBar, UserBubble } from "@/components/product/AgentParts";
 import { Check } from "lucide-react";
+import { Words } from "@/components/motion/Motion";
 
 const STEPS = [
   {
@@ -27,6 +28,9 @@ const STEPS = [
   },
 ];
 
+/** The stage warms up as the shift gets closer to payday. */
+const STAGES = ["#efeff1", "#c3d5f6", "#fbd9bd", "#ffe08a"];
+
 export default function ShiftStory() {
   const [active, setActive] = useState(0);
   const stepRefs = useRef([]);
@@ -45,11 +49,10 @@ export default function ShiftStory() {
   }, []);
 
   return (
-    <section id="how-it-works" aria-labelledby="story-title" className="border-t border-line">
+    <section id="how-it-works" aria-labelledby="story-title">
       <div className="shell pb-20 pt-20 lg:pb-12 lg:pt-28">
-        <h2 id="story-title" className="max-w-[15ch] text-title font-bold">
-          Follow one shift, from ask to payday.
-        </h2>
+        <p className="kicker pb-5">How it works</p>
+        <Words id="story-title" text="Follow one shift, from ask to payday." className="max-w-[15ch] text-title font-bold" />
 
         <div className="grid lg:grid-cols-12 lg:gap-10">
           <ol className="lg:col-span-5">
@@ -65,17 +68,17 @@ export default function ShiftStory() {
                 <div
                   className={`flex gap-5 transition-colors duration-500 ${active === i ? "" : "lg:text-muted"}`}
                 >
-                  <span aria-hidden="true" className="tabular w-5 shrink-0 text-2xl font-bold leading-8 max-lg:text-muted">
-                    {i + 1}
+                  <span aria-hidden="true" className="display w-14 shrink-0 text-[3.25rem] leading-[0.82] lg:w-20 lg:text-[4.5rem]">
+                    0{i + 1}
                   </span>
                   <div className="flex flex-col gap-3">
-                    <h3 className="text-2xl font-bold leading-8 tracking-[-0.03em] lg:text-[1.75rem] lg:leading-9">
+                    <h3 className="display text-[2.25rem] leading-[0.92] lg:text-[3.25rem]">
                       {title}
                     </h3>
                     <p className="max-w-[26rem] text-lead text-muted">{body}</p>
                   </div>
                 </div>
-                <div className="rounded-stage bg-fill px-4 py-8 sm:px-10 lg:hidden">
+                <div className="rounded-stage px-4 py-8 sm:px-10 lg:hidden" style={{ backgroundColor: STAGES[i] }}>
                   <Panel />
                 </div>
               </li>
@@ -83,14 +86,14 @@ export default function ShiftStory() {
           </ol>
 
           <div className="hidden lg:col-span-7 lg:block" aria-hidden="true">
-            <div className="sticky top-[max(88px,calc(50vh_-_17rem))] my-[calc(34vh_-_17rem)] h-[34rem] rounded-stage bg-fill">
+            <div className="sticky top-[max(88px,calc(50vh_-_17rem))] my-[calc(34vh_-_17rem)] h-[34rem] overflow-hidden rounded-stage transition-colors duration-700" style={{ backgroundColor: STAGES[active] }}>
               {STEPS.map(({ title, Panel }, i) => (
                 <div
                   key={title}
-                  className={`absolute inset-0 flex items-center justify-center p-10 transition-[opacity,transform,visibility] duration-500 ease-settle ${
+                  className={`absolute inset-0 flex items-center justify-center p-10 transition-[opacity,rotate,scale,translate,visibility] duration-700 ease-settle ${
                     active === i
                       ? "visible opacity-100"
-                      : `invisible opacity-0 ${i < active ? "-translate-y-4" : "translate-y-4"}`
+                      : `invisible opacity-0 ${i < active ? "-translate-y-24 -rotate-6 scale-90" : "translate-y-24 rotate-3 scale-95"}`
                   }`}
                 >
                   <Panel />
