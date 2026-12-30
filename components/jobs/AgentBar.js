@@ -13,10 +13,15 @@ function useTypedExample(active, lines) {
   const [text, setText] = useState("");
   const still = useReducedMotion();
   useEffect(() => {
-    if (!active || still) return;
+    if (!active) return;
     let which = 0;
     let at = 0;
     let timer;
+    // With motion reduced the first example is shown whole, once the page is live, and never changes.
+    if (still) {
+      timer = setTimeout(() => setText(lines[0]), 0);
+      return () => clearTimeout(timer);
+    }
     const tick = () => {
       const line = lines[which];
       at += 1;
@@ -31,7 +36,7 @@ function useTypedExample(active, lines) {
     timer = setTimeout(tick, 900);
     return () => clearTimeout(timer);
   }, [active, still, lines]);
-  return still ? lines[0] : text;
+  return text;
 }
 
 /** The main way in: say what you want to one of the two agents, see it understood, search. */
@@ -64,7 +69,7 @@ export default function AgentBar({ agent = "giggy", defaultValue = "", animated 
       </label>
       {who.id !== "giggy" && <input type="hidden" name="agent" value={who.id} />}
       <div className={`flex items-center gap-1 rounded-[20px] border-2 bg-surface p-1.5 pl-2.5 transition-[border-color,box-shadow] duration-300 focus-within:border-ink ${bare ? "border-ink focus-within:shadow-[0_0_0_4px_rgb(10_10_11/0.18)]" : "border-line-strong shadow-lift focus-within:shadow-[0_0_0_4px_var(--color-card)]"}`}>
-        <AgentFace agent={who.id} className={`size-10 ${pending ? "animate-pulse" : ""}`} />
+        <AgentFace agent={who.id} plain={bare} className={`size-10 ${pending ? "animate-pulse" : ""}`} />
         <input
           id={id}
           name="q"

@@ -17,7 +17,7 @@ const FILMS = [
     name: "Find work",
     beat: "First, the search.",
     stage: "#8FB0EE",
-    about: "The blue buddy walks in, waves, searches through a magnifying glass and hops beside a ticked calendar.",
+    about: "Giggy, white with a blue hard hat, walks in, waves, searches through a magnifying glass and hops beside a ticked calendar.",
     link: { href: "/jobs", label: "Ask Giggy what’s open" },
     lines: [
       { from: 0, to: 2.9, text: "Find\nwork" },
